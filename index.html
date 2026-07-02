@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEO-CHAOS // Interactive Audio & Visual Synth</title>
+    <meta name="description" content="An interactive audio-visual synthesizer with responsive particles, custom synthesized sound effects, drum sequencer, screen shake, and mobile vibration support. Ready for GitHub Pages.">
+    
+    <!-- Google Fonts for premium retro-futuristic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background grid & glow elements -->
+    <div class="bg-grid"></div>
+    <div class="glow-orb glow-orb-1"></div>
+    <div class="glow-orb glow-orb-2"></div>
+
+    <div class="app-container" id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-area">
+                <span class="status-indicator live"></span>
+                <h1>NEO-CHAOS <span class="subtitle">// SYSTEM V.01</span></h1>
+            </div>
+            <div class="system-status">
+                <div class="status-item">
+                    <span class="status-label">AUDIO:</span>
+                    <span class="status-val" id="audio-status">MUTED</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">VIBE:</span>
+                    <span class="status-val" id="vibe-status">READY</span>
+                </div>
+                <div class="status-item">
+                    <span class="status-label">CHAOS:</span>
+                    <span class="status-val text-red" id="chaos-val">0%</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Workspace -->
+        <div class="workspace">
+            <!-- Canvas Visualizer Box -->
+            <div class="canvas-panel">
+                <div class="panel-header">
+                    <div class="panel-title"><span class="icon">⚡</span> DYNAMIC INTERACTION ZONE</div>
+                    <div class="panel-actions">
+                        <button id="clear-canvas-btn" class="mini-btn">CLEAR</button>
+                    </div>
+                </div>
+                <div class="canvas-wrapper">
+                    <canvas id="visualizer-canvas"></canvas>
+                    <div class="canvas-overlay-instruction" id="click-prompt">
+                        CLICK, DRAG OR TAP TO CREATE CHAOS & SOUND
+                    </div>
+                </div>
+                <div class="canvas-controls">
+                    <div class="control-group">
+                        <label for="visualizer-mode">MODE:</label>
+                        <select id="visualizer-mode" class="custom-select">
+                            <option value="particles">NEURAL PARTICLES</option>
+                            <option value="waveform">AUDIO WAVEFORM</option>
+                            <option value="quantum">QUANTUM BURSTS</option>
+                        </select>
+                    </div>
+                    <div class="control-group">
+                        <label for="particle-gravity">GRAVITY:</label>
+                        <input type="range" id="particle-gravity" min="-0.5" max="0.5" step="0.05" value="0">
+                    </div>
+                    <div class="control-group">
+                        <label for="synth-waveform">SYNTH TYPE:</label>
+                        <select id="synth-waveform" class="custom-select">
+                            <option value="sine">SINE (SMOOTH)</option>
+                            <option value="triangle">TRIANGLE (RETRO)</option>
+                            <option value="sawtooth">SAWTOOTH (EDGY)</option>
+                            <option value="square">SQUARE (8-BIT)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls Panel -->
+            <div class="control-panel">
+                <!-- Soundboard Section -->
+                <div class="panel-section">
+                    <div class="section-title">FX SYNTH BOARD</div>
+                    <div class="fx-grid">
+                        <button class="fx-btn" id="fx-laser" data-sound="laser">
+                            <span class="btn-glitch">LASER SWEEP</span>
+                            <span class="btn-sub">Vibe 80ms</span>
+                        </button>
+                        <button class="fx-btn" id="fx-sub" data-sound="subdrop">
+                            <span class="btn-glitch">SUB DROP</span>
+                            <span class="btn-sub">Vibe 300ms</span>
+                        </button>
+                        <button class="fx-btn" id="fx-zap" data-sound="zap">
+                            <span class="btn-glitch">CYBER ZAP</span>
+                            <span class="btn-sub">Vibe 50ms</span>
+                        </button>
+                        <button class="fx-btn" id="fx-noise" data-sound="noise">
+                            <span class="btn-glitch">STATIC BURST</span>
+                            <span class="btn-sub">Vibe Pulse</span>
+                        </button>
+                        <button class="fx-btn" id="fx-warp" data-sound="warp">
+                            <span class="btn-glitch">WARP RUN</span>
+                            <span class="btn-sub">Vibe Up</span>
+                        </button>
+                        <button class="fx-btn" id="fx-alien" data-sound="alien">
+                            <span class="btn-glitch">ALIEN ECHO</span>
+                            <span class="btn-sub">Vibe Echo</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Sequencer Section -->
+                <div class="panel-section">
+                    <div class="section-title">BEAT GENERATOR</div>
+                    <div class="sequencer-controls">
+                        <button id="drone-toggle" class="seq-btn">
+                            <span class="power-dot"></span> AMBIENT DRONE
+                        </button>
+                        <button id="beat-toggle" class="seq-btn">
+                            <span class="power-dot"></span> TECHNO BEAT
+                        </button>
+                    </div>
+                    <div class="range-control">
+                        <div class="range-labels">
+                            <span>TEMPO</span>
+                            <span id="tempo-val">120 BPM</span>
+                        </div>
+                        <input type="range" id="beat-tempo" min="60" max="200" value="120" class="custom-slider">
+                    </div>
+                </div>
+
+                <!-- Chaos Trigger Section -->
+                <div class="panel-section chaos-section">
+                    <div class="chaos-title-container">
+                        <div class="section-title text-red">CRITICAL OVERLOAD</div>
+                        <span class="warning-tag">WARNING: HIGH VIBRATION</span>
+                    </div>
+                    <button class="chaos-btn" id="chaos-trigger">
+                        <div class="chaos-btn-content">
+                            <span class="danger-icon">☢</span>
+                            <span class="main-text">ACTIVATE CHAOS</span>
+                            <span class="danger-icon">☢</span>
+                        </div>
+                        <div class="chaos-glow"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer / Instructions -->
+        <footer class="footer">
+            <div class="footer-left">
+                <p>Designed for Desktop and Mobile (Android supports vibration API).</p>
+                <p>Clicking the main canvas generates real-time Synthesized Audio and Particles.</p>
+            </div>
+            <div class="footer-right">
+                <div class="vibe-config">
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="vibrate-toggle" checked>
+                        <span class="slider"></span>
+                    </label>
+                    <span class="toggle-label">PHYSICAL VIBRATION</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Audio initialization Overlay -->
+    <div class="audio-overlay" id="audio-overlay">
+        <div class="overlay-card">
+            <div class="overlay-icon">⚡</div>
+            <h2>INITIALIZE AUDIO ENGINE</h2>
+            <p>This interactive experience synthesizes real-time sound waves, triggers physical device vibration, and spawns canvas particle systems.</p>
+            <p class="warning-text">Make sure your volume is on! Mobile devices will vibrate during interactions.</p>
+            <button class="init-btn" id="init-audio-btn">INITIALIZE CORE SYSTEM</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
